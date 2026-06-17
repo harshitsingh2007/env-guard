@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 — 2026-06-17
+- Added Markdown/CSV reporters, auditService, HTTP audit server, and CLI runner.
+
 ## 0.3.0 — 2026-06-12
 - Added typed schema validator, secret leak detector, inline log masking, and .env.example diff.
 
