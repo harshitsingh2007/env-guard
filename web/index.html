@@ -1,5 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>env-guard</title></head>
-  <body><header><h1>env-guard Workbench</h1></header><main></main></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>env-guard — Dotenv Schema &amp; Secret Auditor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>env-guard Workbench</h1>
+        <p class="muted">Validate environment variables against JSON schemas and detect leaked credentials locally.</p>
+      </div>
+    </header>
+
+    <main class="container stack">
+      <section class="panel" aria-labelledby="audit-form-heading">
+        <h2 id="audit-form-heading">Run Configuration Audit</h2>
+        <form id="audit-form" action="/api/audit" method="POST" aria-labelledby="audit-form-heading" novalidate>
+          <div class="field">
+            <label for="env-input">Dotenv Content <span aria-hidden="true">*</span></label>
+            <span id="env-hint" class="hint">Paste KEY=VALUE lines below (runs locally on your machine).</span>
+            <textarea
+              id="env-input"
+              name="envContent"
+              rows="6"
+              required
+              aria-describedby="env-hint"
+              data-error="env-error"
+            >PORT=4300
+NODE_ENV=production
+API_URL=https://api.example.com</textarea>
+            <p id="env-error" class="error-msg" hidden>
+              <span role="img" aria-label="Error">!</span> Please paste at least one KEY=VALUE entry before running audit.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="schema-input">Schema JSON (Optional)</label>
+            <span id="schema-hint" class="hint">Valid JSON map of variable rules (type, required, min, max).</span>
+            <textarea
+              id="schema-input"
+              name="schema"
+              rows="5"
+              aria-describedby="schema-hint"
+            >{"PORT":{"type":"integer","required":true,"min":1,"max":65535},"NODE_ENV":{"type":"enum","values":["development","production"]}}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Audit Configuration</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Audit Findings</h2>
+        <p id="audit-status" role="status" class="muted">Ready.</p>
+        <div tabindex="0" role="region" aria-labelledby="findings-caption" class="table-wrapper">
+          <table>
+            <caption id="findings-caption" class="sr-only">Audit warnings and secret findings</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody id="findings-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>
