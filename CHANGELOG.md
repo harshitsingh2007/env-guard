@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 — 2026-06-23
+- Added browser audit workbench, integration tests, and GitHub Actions CI.
+
 ## 0.4.0 — 2026-06-17
 - Added Markdown/CSV reporters, auditService, HTTP audit server, and CLI runner.
 
