@@ -1,7 +1,22 @@
 {
   "name": "env-guard",
-  "version": "0.2.0",
+  "version": "1.0.0",
+  "description": "Zero-dependency .env schema validator, secret leak scanner, and .env.example diff tool",
   "type": "module",
-  "scripts": { "start": "node src/server.js", "test": "node --test tests/*.test.js" },
+  "bin": {
+    "env-guard": "./bin/env-guard.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/server.js bin/env-guard.js web/app.js"
+  },
+  "keywords": [
+    "dotenv",
+    "env-validator",
+    "secret-scanner",
+    "cli",
+    "nodejs"
+  ],
   "license": "MIT"
 }
