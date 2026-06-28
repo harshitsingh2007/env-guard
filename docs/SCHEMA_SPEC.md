@@ -8,3 +8,5 @@ Supported field `type` values:
 - `enum`: requires values present in `values: string[]`.
 
 Set `"required": true` or supply `"default"` fallback values, and mark `"secret": true` to mask output values in Markdown reports.
+
+Schema rules accept plain JSON files verified during CI checks.
