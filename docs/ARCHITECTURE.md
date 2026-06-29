@@ -6,3 +6,5 @@
 4. `src/audit/`: Token leak detector and `.env.example` diff analyzer.
 5. `src/utils/` & `src/services/`: Report formatters, log maskers, and file audit orchestrator.
 6. `src/server.js`, `web/`, and `bin/`: Local HTTP workbench UI and CLI runner.
+
+7. tests/: Node native test suites covering parser, schema, scanner, server, and CLI.
