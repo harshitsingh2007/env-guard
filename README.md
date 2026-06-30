@@ -16,3 +16,5 @@ npm run check   # Verify JS syntax
 npm test        # Run all unit, HTTP API, and CLI tests
 npm start       # Launch local audit workbench on port 4300
 ```
+
+See [Schema Spec](docs/SCHEMA_SPEC.md), [CLI Guide](docs/CLI.md), and [Security Notes](docs/SECURITY.md).
