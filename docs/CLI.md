@@ -5,4 +5,5 @@
 - `env-guard scan --env .env [--format json|csv]`
 - `env-guard --help`
 
-Exit code is non-zero when schema checks fail, .env.example drifts, or high-severity leaks are found.
+Set PORT=4300 before running \
+pm start\ to customize the workbench port.
