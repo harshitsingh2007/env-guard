@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
+import { parseEnvContent } from '../src/parser/dotenvParser.js';
 import { auditFiles } from '../src/services/auditService.js';
+import { generateExampleEnv } from '../src/utils/exampleGenerator.js';
 import { formatAuditCsv, formatValidationMarkdown } from '../src/utils/formatReport.js';
 
 function printHelp() {
@@ -10,6 +12,7 @@ Usage:
   env-guard check --env .env [--schema env.schema.json] [--format json|markdown]
   env-guard diff --env .env --example .env.example
   env-guard scan --env .env [--format json|csv]
+  env-guard init-example --env .env [--schema env.schema.json]
   env-guard --help`);
 }
 
@@ -65,6 +68,13 @@ async function main() {
     if (result.secrets.some((item) => item.severity === 'high')) {
       process.exitCode = 1;
     }
+    return;
+  }
+
+  if (cmd === 'init-example') {
+    const parsedEnv = parseEnvContent(await fs.readFile(envPath, 'utf8'));
+    const schemaObj = schemaPath ? JSON.parse(await fs.readFile(schemaPath, 'utf8')) : {};
+    process.stdout.write(generateExampleEnv(parsedEnv.values, schemaObj));
     return;
   }
 
