@@ -61,5 +61,17 @@ describe('env-guard HTTP workbench and CLI', () => {
       'examples/sample.env.example',
     ]);
     assert.match(diffOut.stdout, /"inSync": true/);
+
+    const exampleOut = await execFileAsync(process.execPath, [
+      cli,
+      'init-example',
+      '--env',
+      'examples/sample.env',
+      '--schema',
+      'examples/env.schema.json',
+    ]);
+    assert.match(exampleOut.stdout, /PORT=4300/);
+    assert.match(exampleOut.stdout, /ENABLE_METRICS=false/);
+    assert.match(exampleOut.stdout, /NODE_ENV=production/);
   });
 });
